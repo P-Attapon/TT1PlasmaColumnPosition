@@ -26,14 +26,14 @@ plt.style.use("seaborn-v0_8-dark-palette")
 #`specifies number of all shots to run calculation on 
 # !!!the `data/shot_number` directory must exist before hand!!! See README file
 #shot_lst = [int(shot_num) for shot_num in os.listdir("data") if shot_num.isnumeric()]
-shot_lst = [4384]
+shot_lst = [2766]
 
 #define what methods to use
 use_toroidal_filament_model = True              #if false the model will be skipped
 use_calibration_plane_transformation = True     #if false the model will be skipped
 
 #If true, then save edge detection image of each frame in result_plot/edge_detection/shot_number
-edge_detection_image = False
+edge_detection_image = True
 
 #frames interval to skip in calibration plane (frame_step = 1) to use all frames
 frame_step = 2
