@@ -26,7 +26,7 @@ plt.style.use("seaborn-v0_8-dark-palette")
 #`specifies number of all shots to run calculation on 
 # !!!the `data/shot_number` directory must exist before hand!!! See README file
 #shot_lst = [int(shot_num) for shot_num in os.listdir("data") if shot_num.isnumeric()]
-shot_lst = [2766]
+shot_lst = [4048]
 
 #define what methods to use
 use_toroidal_filament_model = True              #if false the model will be skipped
@@ -36,7 +36,7 @@ use_calibration_plane_transformation = True     #if false the model will be skip
 edge_detection_image = True
 
 #frames interval to skip in calibration plane (frame_step = 1) to use all frames
-frame_step = 2
+frame_step = 1
 
 #save path of final plot
 save_directory = os.path.join("result_plot","calculation_result")
@@ -127,6 +127,7 @@ for shot_no in shot_lst:
                     axZ.plot(time, disp, color=color, label=f"probe {label}")
                     error_line_overlay(axZ, time, disp, label, "Z", color)
 
+        displacement_df.to_csv(os.path.join(save_directory, f'{shot_no}TFM.csv'), index=False)
 
         # -------------------------------
         # Calibration-plane circle results
@@ -152,7 +153,7 @@ for shot_no in shot_lst:
 
             axZ.plot([], [], color="k", label="Edge detection")
 
-            calibration_plane_df.to_csv(os.path.join(save_directory,f'{shot_no}CCD.csv'))
+            calibration_plane_df.to_csv(os.path.join(save_directory,f'{shot_no}CCD.csv'), index=False)
         # --------------------------------
         # Axis labels, limits, extras
         # --------------------------------

@@ -209,9 +209,17 @@ def calibration_plane_shift(data_directory,shot_no,frame_step,discharge_begin,di
 
     # Extract frames from video if folder does not exist
     if not os.path.exists(img_dir) or not os.path.isdir(img_dir):
-        video_path = os.path.join(data_directory, f"{shot_no}.avi")
-        extract_frames_from_video(img_dir, video_path)
+        video_path = None
+        for ext in (".mp4", ".avi"):
+            path = os.path.join(data_directory, f"{shot_no}{ext}")
+            if os.path.exists(path):
+                video_path = path
+                break
 
+        if video_path is None:
+            raise FileNotFoundError(f"No .mp4 or .avi file found for shot {shot_no}")
+        
+    extract_frames_from_video(img_dir, video_path)
     # Get sorted list of images by frame number
     shot_img_paths = sorted(os.listdir(img_dir), key=lambda x: int(Path(x).stem))
 
