@@ -219,7 +219,7 @@ def calibration_plane_shift(data_directory,shot_no,frame_step,discharge_begin,di
         if video_path is None:
             raise FileNotFoundError(f"No .mp4 or .avi file found for shot {shot_no}")
         
-    extract_frames_from_video(img_dir, video_path)
+        extract_frames_from_video(img_dir, video_path)
     # Get sorted list of images by frame number
     shot_img_paths = sorted(os.listdir(img_dir), key=lambda x: int(Path(x).stem))
 
